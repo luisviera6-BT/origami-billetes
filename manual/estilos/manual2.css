@@ -1,0 +1,61 @@
+/* Manual v2: añadidos sobre manual.css + muestras2.css + muestras3.css (estilo aprobado en C3) */
+.pg { break-after: page; }
+.stp .step { padding-top: 0; }
+.ptag { margin: .3mm 0 0 13mm; font: 600 8.5pt Inter, sans-serif; color: #1f5b4c; }
+.dots.sm { gap: .6mm; }
+.dots.sm i { width: 2.8mm; height: 2.8mm; }
+.dots.sm i.cu { width: 4.6mm; height: 4.6mm; }
+.s2 .sh h4 { font-size: 14.5pt; line-height: 1.15; }
+ol.acts { margin: 1.2mm 0 1.5mm 13mm; font-size: 11.5pt; line-height: 1.36; }
+.symband { margin: 0 0 1.5mm 13mm; border: 1px solid var(--line); border-radius: 3mm; padding: .5mm 2mm 1mm; }
+.syl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; }
+.symband .sy { margin: .6mm 0; font-size: 8.8pt; }
+.diag2 { display: flex; align-items: center; gap: 2mm; margin-left: 13mm; }
+.diag2 > .d, .diag2 .col .d { flex: none; }
+.diag2 .col { display: flex; flex-direction: column; align-items: center; gap: .5mm; flex: 1; }
+.diag2 .arr.v { line-height: 1; font-size: 14pt; }
+.iso-row .kp { margin: 1mm 0 0 auto; width: 58mm; flex: none; align-self: flex-start; }
+.kpt .r { color: #b91c1c; } .kpt .b { color: #1d4ed8; }
+.iso-card { margin: 2mm 0 0 13mm; }
+.iso-card .iso-row { justify-content: center; gap: 3mm; }
+.iso-card.two .iso-fig { flex: 1 1 0; }
+.iso-fig .icap { margin: .5mm 2mm 0 !important; font-size: 9.5pt !important; line-height: 1.3; color: var(--ink); text-align: center; }
+.iso-card.no3d { padding: 1.5mm 3mm 2mm; }
+.step p.n3 { margin: 1mm 0 0 !important; font-size: 10pt; color: var(--ink); }
+.real.wide { margin: 1.5mm auto 0; }
+.check2 .chrow + .chrow { justify-content: center; }
+.bottom { margin-top: 2mm; }
+.pint { margin: 0 3mm 1mm; font-size: 10pt; line-height: 1.35; }
+.planbox { margin-top: 2mm; padding-top: 1.5mm; }
+.nextp { margin: 4mm 0 0; font-size: 10.5pt; background: #fff1e6; border-left: 1.2mm solid #c2410c; border-radius: 0 2mm 2mm 0; padding: 1.5mm 3mm; }
+.partes { margin: 0; padding-left: 5mm; font-size: 10pt; }
+.partes span { color: var(--mut); }
+.tabhead { margin-bottom: 2mm; }
+.tabhead h3 { margin: 0 0 1mm; font-size: 15pt; }
+.pgr { font-weight: 600; color: #b4532a; white-space: nowrap; font-size: 8.5pt; }
+table.pl { font-size: 9.6pt; }
+table.pl td { padding: 1.1mm 1.3mm; }
+.cover .cf figcaption { display: flex; justify-content: space-between; }
+.cover .cf figcaption span { color: #b4532a; font-size: 9pt; letter-spacing: .1em; }
+.cnew { background: #fff4ec; border-radius: 4mm; padding: 3mm 4mm; font-size: 10pt; line-height: 1.35; }
+.cnew ul { margin: 1.5mm 0 0; padding-left: 4.5mm; }
+.cnew li { margin: 1mm 0; }
+.cover .cfi { height: 56mm; }
+.anat { display: grid; grid-template-columns: 1fr; gap: 1.6mm; font-size: 10.2pt; line-height: 1.35; }
+.anat > div { position: relative; padding-left: 8mm; }
+.an { position: absolute; left: 0; top: .2mm; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #c2410c; color: #fff;
+      font: 800 8.5pt Archivo, sans-serif; display: flex; align-items: center; justify-content: center; }
+.lgs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; margin-top: 3mm; }
+.lg2 .sy { font-size: 10pt; }
+.lg2 .sy svg { width: 14mm; height: 5mm; }
+.intro h3 { margin-top: 3mm; }
+.tabin { margin-top: 3mm; }
+.tabin .tabhead h3 { font-size: 12.5pt; }
+.plegs { flex-wrap: wrap; gap: 1mm 4mm; }
+.iso-card .iso-fig:empty { display: none; }
+.diag2 { justify-content: flex-start; }
+.why2.short { margin-bottom: 1mm; font-size: 10pt; }
+.planpg .ohead { margin-bottom: 1.5mm; }
+.planpg .planbox { margin-top: 1mm; padding-top: 1mm; padding-bottom: .5mm; }
+.planpg .pint { margin-bottom: .5mm; }
+.cover .cgrid { align-items: start; }

@@ -1,0 +1,9 @@
+/* Muestra C3: añadidos sobre muestras2.css (no cambia nada de C2) */
+.sigue { font-weight: 600; color: var(--mut); font-size: 12pt; }
+.iso2-card { padding: 1.5mm 3mm 2mm; }
+.step p.v2cap { margin: 1mm 0 0 !important; font-size: 11pt; line-height: 1.35; }
+.iso2-fig svg { display: block; margin: 1mm auto 0; }
+.iso2-card + .bottom { margin-top: 3mm; }
+.step p.next3 { margin: 3mm 0 0 13mm !important; font-size: 11pt; background: #fff1e6; border-left: 1.2mm solid #c2410c;
+                border-radius: 0 2mm 2mm 0; padding: 1.5mm 3mm; }
+.next3 b { color: #c2410c; }

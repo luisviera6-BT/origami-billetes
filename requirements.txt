@@ -1,0 +1,6 @@
+Pillow
+numpy
+shapely
+CairoSVG
+scipy
+playwright

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor 3D origami</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: a collector's display case, calm and precise.
+   IDEA: a museum vitrine where each folded banknote piece turns on a plinth.
+   PICTURE: the live 3D model, large, on a deep banknote-ink stage.
+   COLOUR and TYPE: banknote green ink + the warm 100 Bs.F orange as accent; Archivo + Inter.
+   LAYOUT: stage first, facts beside it (below on phones), piece picker as a snap row. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2ee,#0d1f1b);--ink:light-dark(#10231e,#e9f1ec);--mut:light-dark(#4c5f58,#a9bdb4);--stage:light-dark(#dfe7e1,#132d27);--line:light-dark(#c9d5cd,#24433b);--acc:light-dark(#b4532a,#f0995f);--card:light-dark(#ffffff,#102822)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#manual-v2{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px) 32px}
+#manual-v2 h2{font:800 clamp(24px,3vw,36px)/1.15 Archivo,Arial,sans-serif;margin:0 0 16px}
+#manual-v2 video,#manual-v2 object{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#manual-v2 video{aspect-ratio:16/9;background:var(--stage);margin-bottom:20px}
+#manual-v2 object{height:70vh}
+#manual-v2 a{color:var(--acc)}
+#manual-v2 .btn{display:inline-flex;align-items:center;margin-top:12px;text-decoration:none;color:var(--ink)}
+#manual-v2 .abrir{display:none}
+@media(max-width:860px){#manual-v2 .abrir{display:block;margin:0 0 12px}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding:20px max(4vw,16px) 8px}
+.top h1{margin:0;font:800 clamp(26px,3.4vw,40px)/1.05 Archivo,Arial,sans-serif;text-wrap:balance}
+.top p{margin:0;color:var(--mut);font-size:15px}
+.dl{display:inline-block;margin-left:6px;color:var(--acc);font-weight:600;text-underline-offset:3px}
+.dl:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+</style>
+<header class="top">
+<h1>Venezuela en billetes · visor 3D</h1>
+<p>Cinco origamis sencillos con billetes venezolanos fuera de circulación. <a class="dl" href="Manual-5-origamis-ninos.pdf" download>Descargar el manual para niños (PDF)</a></p>
+</header>
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;padding:8px max(4vw,16px) 16px;max-width:1360px;margin:0 auto}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,var(--card),var(--stage));min-height:420px;height:min(68vh,640px)}
+model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:var(--acc)}
+.hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
+.load{position:absolute;inset:auto 14px 14px auto;font-size:13px;color:var(--mut)}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.mode{position:absolute;top:12px;left:12px;display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mode button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:600 14px Inter,Arial,sans-serif;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--acc);color:#fff}
+.mode button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.mnote{position:absolute;left:14px;top:66px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);padding:4px 10px;border-radius:999px}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,Arial,sans-serif;cursor:pointer}
+.btn:focus-visible,.pick button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.info{display:flex;flex-direction:column;gap:14px;padding:4px 2px}
+.k{color:var(--acc);font-weight:600;font-size:14px}
+.info h2{margin:0;font:800 clamp(30px,3vw,44px)/1.05 Archivo,Arial,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--card);padding:10px 12px}
+.facts small{display:block;color:var(--mut);font-size:13px}
+.facts b{font:700 17px Archivo,Arial,sans-serif;white-space:nowrap}
+.dots{display:flex;gap:5px;padding-top:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.info p{margin:0;font-size:15px}
+.tag{font:700 20px/1.3 Archivo,Arial,sans-serif;border-top:2px solid var(--ink);padding-top:12px}
+.nav{display:flex;gap:8px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.stage{height:58vh;min-height:360px}}
+</style>
+<main class="main">
+<section class="stage" aria-label="Modelo 3D">
+<model-viewer id="mv" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="18deg" shadow-intensity="1.1" shadow-softness="0.8" exposure="0.95" camera-orbit="35deg 68deg auto" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none" touch-action="pan-y" alt="Modelo 3D de origami con billetes"></model-viewer>
+<div class="mode" role="group" aria-label="Modo de vista"><button type="button" id="mBillete" aria-pressed="true">Billete</button><button type="button" id="mPapel" aria-pressed="false">Papel</button></div>
+<div class="mnote" id="mnote" hidden>Modo papel: sin textura, se ven contornos y pliegues</div>
+<div class="tools"><button class="btn" id="spin" type="button" aria-pressed="true">Pausar giro</button><button class="btn" id="reset" type="button">Centrar</button></div>
+<div class="hint">Arrastra para girar · pellizca o usa la rueda para acercar</div>
+<div class="load" id="load" aria-live="polite"></div>
+</section>
+<section class="info" aria-live="polite">
+<div class="k" id="kicker">Cargando…</div>
+<h2 id="name">Visor 3D</h2>
+<div class="facts">
+<div><small>Dificultad</small><div class="dots" id="dots"></div></div>
+<div><small>Tiempo de armado</small><b id="time"></b></div>
+<div><small>Medida final</small><b id="size"></b></div>
+<div><small>Pasos en el manual</small><b id="tier"></b></div>
+</div>
+<p id="bills"></p>
+<p id="tech" style="color:var(--mut)"></p>
+<div class="tag" id="tag"></div>
+<div class="nav"><button class="btn" id="prev" type="button">← Anterior</button><button class="btn" id="next" type="button">Siguiente →</button></div>
+</section>
+</main>
+<style>
+.pickw{padding:4px max(4vw,16px) 28px;max-width:1360px;margin:0 auto}
+.pickw h3{margin:0 0 10px;font:700 18px Archivo,Arial,sans-serif}
+.pick{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.pick button{flex:none;scroll-snap-align:start;width:150px;padding:0;border:2px solid transparent;border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left;overflow:hidden}
+.pick button[aria-current=true]{border-color:var(--acc)}
+.pick img{display:block;width:100%;height:110px;object-fit:cover;background:var(--stage)}
+.pick span{display:block;padding:8px 10px;font:600 14px/1.25 Inter,Arial,sans-serif}
+.pick em{font-style:normal;color:var(--acc);margin-right:4px}
+.foot{padding:0 max(4vw,16px) 28px;color:var(--mut);font-size:13px;max-width:1360px;margin:0 auto}
+</style>
+<section class="pickw">
+<h3>Las 5 piezas</h3>
+<div class="pick" id="pick" role="list"></div>
+</section>
+<section id="manual-v2" aria-labelledby="titulo-manual-v2">
+<h2 id="titulo-manual-v2">Manual v2 y video paso a paso</h2>
+<video aria-label="Liqui liqui paso a paso con narración" controls playsinline preload="metadata" poster="videos/liqui-liqui-poster.jpg">
+<source src="videos/liqui-liqui.mp4" type="video/mp4">
+<a href="videos/liqui-liqui.mp4">Abrir el video del Liqui liqui</a>
+</video>
+<p class="abrir"><a href="Manual-5-origamis-ninos-v2.pdf" target="_blank" rel="noopener">Abrir el manual v2 a pantalla completa</a></p>
+<object data="Manual-5-origamis-ninos-v2.pdf" type="application/pdf" aria-label="Manual v2 de los cinco origamis">
+<p><a href="Manual-5-origamis-ninos-v2.pdf">Abrir el manual v2 en PDF</a></p>
+</object>
+<a class="btn" href="Manual-5-origamis-ninos-v2.pdf" download>Descargar manual v2 (PDF)</a>
+</section>
+<p class="foot">Modo Billete: modelos 3D con la textura de billetes reales fotografiados. Modo Papel: el mismo modelo en papel liso, con contornos y pliegues marcados. El modelo 3D es la pieza de exhibición; el manual enseña una versión sencilla para niños de 10 años, con las medidas, el tiempo y los billetes que aparecen en la ficha. Cada pieza tiene su enlace directo (por ejemplo #tonina al final de la dirección).</p>
+<script type="module" src="vendor/model-viewer.min.js"></script>
+<script>
+{
+const D = [{"id": "liquiliqui", "n": 1, "name": "Liqui liqui", "kicker": "Traje típico nacional · cuello mao", "bills": "1 × 500 Bs.S (cuerpo de 8,8 × 6,9 cm y mangas de 6,8 × 6,9 cm)", "tech": "Cuello de 1 cm doblado hacia atrás, dos solapas que se juntan al centro (la fila de botones) y dos mangas plegadas a lo largo.", "diff": 1, "time": "25 min", "steps": 13, "tag": "Vestido de gala, a la venezolana.", "size": "8,9 × 5,9 cm"}, {"id": "turpial", "n": 2, "name": "Turpial", "kicker": "Ave nacional · posado en una rama", "bills": "1 × 100 Bs.F (pájaro: cuadrado de 6,9 cm · rama: tira de 8,7 × 6,9 cm)", "tech": "Cuadrado sacado del billete, base de cometa, doblez por la mitad y dos alas que suben por encima de la espalda.", "diff": 2, "time": "25 min", "steps": 12, "tag": "El turpial sigue cantando, aunque sea en papel.", "size": "9,8 cm de largo"}, {"id": "tonina", "n": 3, "name": "Tonina del Orinoco", "kicker": "Del reverso del billete a tus manos", "bills": "1 × 500 Bs.F (cuerpo) · 1 × 500 Bs.S (agua)", "tech": "Cuerpo doblado por la mitad, hocico y cola con dobleces hacia adentro, aletas de cola abiertas en T y agua en zigzag de 8 franjas.", "diff": 2, "time": "35 min", "steps": 16, "tag": "Salió del billete para nadar en tu casa.", "size": "14 cm de largo"}, {"id": "curiara", "n": 4, "name": "Curiara", "kicker": "Canoa del Orinoco · sobre su río", "bills": "1 × 100 Bs.F (curiara) · 1 × 500 Bs.S (río)", "tech": "Bordes al centro, cuatro esquinas en triángulo, otra vez bordes al centro y el barco se da vuelta como un calcetín; río en zigzag.", "diff": 2, "time": "30 min", "steps": 14, "tag": "Rumbo al Orinoco.", "size": "13 cm de largo"}, {"id": "cuatro", "n": 5, "name": "Cuatro venezolano", "kicker": "Instrumento nacional · con atril", "bills": "1 × 100 Bs.F (caja) · 1 × 500 Bs.F (mástil, boca y atril)", "tech": "Caja doblada por la mitad con esquinas redondeadas y cintura, mástil plegado a lo largo con clavijero, boca con roseta y atril en carpita.", "diff": 3, "time": "45 min", "steps": 19, "tag": "Cuatro cuerdas, un solo país.", "size": "6,9 × 13,4 cm"}];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mv = $('mv');
+$('pick').innerHTML = D.map((d) => `<button type="button" role="listitem" data-id="${d.id}"><img src="thumbs/${d.id}.jpg" alt="" loading="lazy"><span><em>${String(d.n).padStart(2,'0')}</em>${esc(d.name)}</span></button>`).join('');
+let cur = 0;
+let mode = 'billete';
+let keepOrbit = null;
+function srcFor(d) { return 'models/' + d.id + (mode === 'papel' ? '-papel' : '') + '.glb'; }
+function setMode(m) {
+  if (m === mode) return;
+  mode = m;
+  $('mBillete').setAttribute('aria-pressed', mode === 'billete' ? 'true' : 'false');
+  $('mPapel').setAttribute('aria-pressed', mode === 'papel' ? 'true' : 'false');
+  $('mnote').hidden = mode !== 'papel';
+  document.body.dataset.modo = mode;
+  try { keepOrbit = mv.getCameraOrbit().toString(); } catch (e) { keepOrbit = null; }
+  mv.setAttribute('src', srcFor(D[cur]));
+  $('load').textContent = 'Cargando modelo…';
+}
+function show(i, push) {
+  cur = (i + D.length) % D.length;
+  const d = D[cur];
+  keepOrbit = null;
+  mv.setAttribute('src', srcFor(d));
+  mv.setAttribute('alt', 'Modelo 3D de ' + d.name + ' en origami con billetes');
+  $('kicker').textContent = d.kicker;
+  $('name').textContent = String(d.n).padStart(2,'0') + ' · ' + d.name;
+  $('time').textContent = '≈ ' + d.time;
+  $('size').textContent = '≈ ' + d.size;
+  $('tier').textContent = d.steps + ' pasos';
+  $('bills').textContent = 'Billetes: ' + d.bills;
+  $('tech').textContent = d.tech;
+  $('tag').textContent = '«' + d.tag + '»';
+  $('dots').innerHTML = [0,1,2].map((k) => `<i class="${k < d.diff ? 'on' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', 'Dificultad ' + d.diff + ' de 3');
+  for (const b of document.querySelectorAll('.pick button')) b.setAttribute('aria-current', b.dataset.id === d.id ? 'true' : 'false');
+  const sel = document.querySelector('.pick button[data-id="' + d.id + '"]');
+  if (sel) sel.scrollIntoView({block:'nearest', inline:'nearest'});
+  $('load').textContent = 'Cargando modelo…';
+  if (push && location.hash !== '#' + d.id) location.hash = d.id;
+}
+function fromHash() {
+  const h = location.hash.replace('#', '');
+  const i = D.findIndex((d) => d.id === h);
+  show(i >= 0 ? i : 0, false);
+}
+mv.addEventListener('progress', (e) => {
+  const p = Math.round((e.detail.totalProgress || 0) * 100);
+  $('load').textContent = p < 100 ? 'Cargando modelo… ' + p + '%' : '';
+});
+mv.addEventListener('load', () => { if (keepOrbit) { mv.cameraOrbit = keepOrbit; mv.jumpCameraToGoal && mv.jumpCameraToGoal(); keepOrbit = null; } });
+mv.addEventListener('error', () => { $('load').textContent = 'No se pudo cargar este modelo.'; });
+$('pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(D.findIndex((d) => d.id === b.dataset.id), true); });
+$('mBillete').addEventListener('click', () => setMode('billete'));
+$('mPapel').addEventListener('click', () => setMode('papel'));
+$('prev').addEventListener('click', () => show(cur - 1, true));
+$('next').addEventListener('click', () => show(cur + 1, true));
+$('reset').addEventListener('click', () => { mv.cameraOrbit = '35deg 68deg auto'; mv.fieldOfView = 'auto'; mv.cameraTarget = 'auto auto auto'; mv.jumpCameraToGoal && mv.jumpCameraToGoal(); });
+$('spin').addEventListener('click', (e) => { const on = mv.hasAttribute('auto-rotate'); if (on) mv.removeAttribute('auto-rotate'); else mv.setAttribute('auto-rotate', ''); e.currentTarget.textContent = on ? 'Girar' : 'Pausar giro'; e.currentTarget.setAttribute('aria-pressed', on ? 'false' : 'true'); });
+document.addEventListener('keydown', (e) => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') show(cur + 1, true); if (e.key === 'ArrowLeft') show(cur - 1, true); });
+window.addEventListener('hashchange', fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
