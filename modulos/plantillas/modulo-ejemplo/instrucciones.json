@@ -1,0 +1,17 @@
+{
+  "parts": [["A", "Saca el cuadrado", [1]]],
+  "pieces": [
+    ["pájaro", "100F", [0, 0, 6.9, 6.9]],
+    ["rama", "100F", [6.9, 0, 15.6, 6.9]]
+  ],
+  "plan_intro": [["100F", "Coloca el billete de 100 Bs.F acostado, con la cara del retrato hacia arriba."]],
+  "steps": {
+    "1": {
+      "acts": [
+        "Lleva la esquina inferior izquierda al borde superior hasta alinear el borde izquierdo con el de arriba.",
+        "Marca la diagonal."
+      ],
+      "donde": "En el extremo izquierdo del billete."
+    }
+  }
+}

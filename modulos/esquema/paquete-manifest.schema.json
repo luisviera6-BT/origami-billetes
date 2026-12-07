@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifiesto del paquete de una figura",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_formato", "id", "archivos"],
+  "properties": {
+    "version_formato": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "archivos": {
+      "description": "Inventario por ruta relativa a la raíz del ZIP. Se omite el propio manifiesto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ficha.json", "instrucciones.json"],
+      "minProperties": 3,
+      "properties": {
+        "ficha.json": {"$ref": "#/$defs/archivo"},
+        "instrucciones.json": {"$ref": "#/$defs/archivo"}
+      },
+      "patternProperties": {
+        "^modelo/[a-z0-9][a-z0-9_-]*\\.glb$": {"$ref": "#/$defs/archivo"}
+      }
+    }
+  },
+  "$defs": {
+    "archivo": {
+      "description": "Un objeto vacío declara el archivo sin huella. Si se incluye, la huella corresponde a los bytes del archivo descomprimido.",
+      "type": "object", "additionalProperties": false,
+      "properties": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+    }
+  }
+}

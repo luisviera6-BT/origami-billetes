@@ -1,0 +1,10 @@
+{
+  "criterio": "La figura debe ser icónica y típica de Venezuela. Esta lista solo crece con el visto bueno explícito de Luis.",
+  "figuras": [
+    {"id": "liquiliqui", "name": "Liqui liqui", "categoria": "indumentaria", "estado": "aprobada"},
+    {"id": "turpial", "name": "Turpial", "categoria": "animales", "estado": "aprobada"},
+    {"id": "tonina", "name": "Tonina del Orinoco", "categoria": "animales", "estado": "aprobada"},
+    {"id": "curiara", "name": "Curiara", "categoria": "embarcaciones", "estado": "aprobada"},
+    {"id": "cuatro", "name": "Cuatro venezolano", "categoria": "instrumentos", "estado": "aprobada"}
+  ]
+}
