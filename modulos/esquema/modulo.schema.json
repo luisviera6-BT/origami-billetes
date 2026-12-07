@@ -58,7 +58,7 @@
             "tag": {"$ref": "#/$defs/texto"}
           }
         },
-        "categoria": {"enum": ["banderas", "animales", "paisajes", "comida", "indumentaria", "embarcaciones", "instrumentos"]},
+        "categoria": {"enum": ["banderas", "animales", "paisajes", "comida"]},
         "vinculo_venezolano": {"$ref": "#/$defs/texto"},
         "estado_validacion": {"enum": ["pendiente", "conforme", "requiere_revision", "rechazado"]},
         "modelo": {

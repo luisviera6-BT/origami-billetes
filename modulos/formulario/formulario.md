@@ -1,17 +1,17 @@
 # Hoja del creador
 
-Copia esta hoja y responde en los espacios. Puedes entregarla tal como la rellenes, sin escribir código. La ficha y las instrucciones del Turpial muestran cómo se guardarán las respuestas. [Ficha de muestra](../plantillas/modulo-ejemplo/ficha.json) · [Instrucciones de muestra](../plantillas/modulo-ejemplo/instrucciones.json)
+Copia esta hoja y responde en los espacios. Puedes entregarla tal como la rellenes, sin escribir código.
 
 ## 1. Elige la figura
 
 | Pregunta | Tu respuesta |
 | --- | --- |
 | ¿Cómo se llama? | ____ |
-| ¿Con qué identificador y categoría aparece en la lista blanca? | ____ |
-| Si es nueva, ¿qué identificador y categoría propones a Luis? | ____ |
+| ¿Qué identificador tiene la figura en la lista blanca? Si es nueva, ¿cuál propones a Luis? | ____ |
+| ¿Qué categoría eliges para el módulo nuevo (banderas, animales, paisajes o comida)? | ____ |
 | ¿Qué la hace icónica y típica de Venezuela? ¿Qué rasgo se reconocerá al plegarla? | ____ |
 
-Consulta la [lista blanca](../curaduria/lista-blanca.json). Si falta la figura, puedes preparar el borrador mientras Luis estudia la propuesta.
+Las cinco figuras de la biblioteca base ya están aprobadas y figuran sin categoría en la lista blanca. Si la figura es nueva, puedes preparar el borrador mientras esperas el visto bueno de Luis para añadirla a la lista. [Lista blanca](../curaduria/lista-blanca.json)
 
 ## 2. Prepara la ficha
 

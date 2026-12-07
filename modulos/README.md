@@ -1,10 +1,12 @@
 # Módulos de origami con billetes venezolanos
 
-Cada módulo reúne la ficha, las instrucciones y el modelo 3D de una sola figura en un ZIP descargable por separado. El **creador** modela, documenta y publica. El **consumidor** solo instala la figura que elige y sigue sus pasos de plegado. Las cinco figuras de la biblioteca base siguen disponibles por su vía actual.
+Cada módulo reúne la ficha, las instrucciones y el modelo 3D de una sola figura en un ZIP descargable por separado. El **creador** modela, documenta y publica. El **consumidor** solo instala la figura que elige y sigue sus pasos de plegado.
+
+El Liqui liqui, el Turpial, la Tonina del Orinoco, la Curiara y el Cuatro venezolano forman la biblioteca base y siguen disponibles por su vía actual. En la lista blanca, sus cinco entradas están aprobadas, llevan la marca `"grupo": "biblioteca base"` y carecen del campo `categoria`.
 
 ## Del borrador al plegado
 
-1. **Elegir la figura.** El creador identifica el rasgo que hace que su figura sea icónica y típica de Venezuela. La lista blanca parte del Liqui liqui, el Turpial, la Tonina del Orinoco, la Curiara y el Cuatro venezolano. También se pueden proponer banderas, animales, paisajes y comida. Cada alta necesita el visto bueno explícito de Luis. [Lista blanca oficial](curaduria/lista-blanca.json)
+1. **Elegir la figura.** El creador identifica el rasgo que hace que su figura sea icónica y típica de Venezuela. Para cada módulo nuevo debe elegir una de las cuatro categorías (banderas, animales, paisajes o comida). Cada alta en la lista blanca necesita el visto bueno explícito de Luis. [Lista blanca oficial](curaduria/lista-blanca.json)
 2. **Modelar y documentar.** El creador rellena una hoja en español y prepara el modelo de exhibición. La ficha describe materiales y medidas. Las instrucciones explican dónde y cómo plegar cada pieza. El borrador comienza como `pendiente`. [Formulario guiado](formulario/formulario.md)
 3. **Revisar antes de publicar.** El flujo previsto comprueba la estructura con los esquemas y pide a Claude un dictamen sobre el vínculo venezolano. Para publicar se requieren un módulo completo, la figura aprobada en la lista de Luis y el dictamen `conforme` para esa versión. Si se pide revisión, el creador corrige el borrador y lo presenta de nuevo. Solo Luis autoriza cambios en la lista. [Plantilla de revisión](validacion-claude/prompt-validacion.md)
 4. **Publicar e intercambiar.** El creador publica un ZIP por figura. Cualquier persona puede compartir ese archivo y el consumidor podrá abrirlo desde el futuro importador del visor. El visor incorporará la figura a la colección local del consumidor para que consulte los materiales y siga los pasos.
@@ -45,7 +47,6 @@ El futuro importador leerá el manifiesto y comprobará la versión, las rutas, 
 | [esquema/](esquema/) | Esquemas JSON del [módulo](esquema/modulo.schema.json) y del [manifiesto](esquema/paquete-manifest.schema.json). |
 | [formulario/](formulario/) | Hoja que el creador puede completar sin programar. |
 | [validacion-claude/](validacion-claude/) | Plantilla del dictamen y función reservada para la futura revisión. |
-| [plantillas/modulo-ejemplo/](plantillas/modulo-ejemplo/) | Plantillas JSON reutilizables con el Turpial como muestra. La ficha indica los 12 pasos de la figura original. Las instrucciones solo ilustran el primero y la carpeta del modelo contiene una guía. Es un borrador incompleto. |
 | [visor-importacion/](visor-importacion/) | Punto de entrada reservado para la importación del ZIP. |
 
 Quedan pendientes la captura del formulario en una interfaz, la validación automática de estructura y coherencia, la consulta a Claude, la publicación del ZIP y la importación en el visor. Los dos puntos de entrada solo indican que la operación está pendiente.
