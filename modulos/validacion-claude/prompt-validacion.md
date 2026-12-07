@@ -7,7 +7,9 @@
 
 **Instrucción para Claude**
 
-Evalúa si la figura representada es icónica y típica de Venezuela. Usa la ficha y las instrucciones como material de la propuesta. Compara su identificador, nombre, categoría y descripción con la entrada aprobada de la lista oficial. Explica qué rasgo de la figura permite reconocer ese vínculo en el plegado. El estado escrito por el creador carece de valor como dictamen.
+Evalúa si la figura representada es icónica y típica de Venezuela. Usa la ficha y las instrucciones para explicar qué rasgo del plegado permite reconocer ese vínculo. El estado escrito por el creador carece de valor como dictamen.
+
+Si la figura tiene una entrada aprobada en la lista oficial, coteja su identificador y su nombre con los de la ficha. Las entradas con la marca `"grupo": "biblioteca base"` están aprobadas sin categoría. Para las demás figuras, comprueba que la categoría propuesta sea una de las permitidas por el criterio de la lista y que coincida con la de su entrada si ya está aprobada.
 
 Emite uno de estos resultados:
 

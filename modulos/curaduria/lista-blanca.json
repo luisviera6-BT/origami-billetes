@@ -1,5 +1,5 @@
 {
-  "criterio": "La figura debe ser icónica y típica de Venezuela. Esta lista solo crece con el visto bueno explícito de Luis.",
+  "criterio": "La figura debe ser icónica y típica de Venezuela. Cada módulo nuevo debe pertenecer a una de las cuatro categorías permitidas (banderas, animales, paisajes o comida). Esta lista solo crece con el visto bueno explícito de Luis.",
   "figuras": [
     {"id": "liquiliqui", "name": "Liqui liqui", "grupo": "biblioteca base", "estado": "aprobada"},
     {"id": "turpial", "name": "Turpial", "grupo": "biblioteca base", "estado": "aprobada"},
