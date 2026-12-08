@@ -68,6 +68,8 @@ Ambos generan H.264 de 1920 × 1080 a 30 fps, sin audio. Para probar solo la por
 
 Define la geometría en `manual/lib/models.py`, registra la figura en `manual/carga.py` y escribe su ficha y sus instrucciones. Regenera y verifica el PDF. Para el visor, añade los dos GLB, la miniatura y la ficha en `index.html`. Para el video, prepara las escenas y los tiempos de los pasos de esa figura. La [guía de ampliación](docs/AGREGAR-FIGURA.md) detalla los registros, los recursos y las comprobaciones de cada componente.
 
+Para proponer figuras nuevas como módulos sueltos, consulta el [esqueleto de módulos generativos](modulos/README.md).
+
 ## Distribución
 
 El repositorio distribuye los fuentes y una muestra estática. Los PDF, los MP4 renderizados, el audio y las credenciales quedan fuera. El código propio usa la [licencia MIT](LICENSE). Las tipografías web Archivo e Inter conservan su [licencia OFL](visor/public/fonts/OFL.txt). La biblioteca del visor conserva sus avisos de terceros en `visor/public/vendor/model-viewer.min.js`.
