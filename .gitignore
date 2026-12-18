@@ -38,3 +38,5 @@ frame-*.png
 pagina-*.png
 renders/
 !docs/*.png
+
+.env*

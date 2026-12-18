@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="26" viewBox="0 0 420 26" role="img" aria-label="License MIT, 3D Viewer, PDF Manual, Python Video">
+  <g fill="#202931">
+    <rect width="100" height="26" rx="6"/>
+    <rect x="108" width="86" height="26" rx="6"/>
+    <rect x="202" width="100" height="26" rx="6"/>
+    <rect x="310" width="110" height="26" rx="6"/>
+  </g>
+  <g fill="#78efca" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="50" y="17">License MIT</text>
+    <text x="151" y="17">3D Viewer</text>
+    <text x="252" y="17">PDF Manual</text>
+    <text x="365" y="17">Python Video</text>
+  </g>
+</svg>
